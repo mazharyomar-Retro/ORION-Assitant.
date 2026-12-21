@@ -4,8 +4,9 @@ Orion is a responsive, voice-first assistant interface built with Next.js, TypeS
 
 ## Features
 
-- Streaming Gemini chat through the AI SDK.
-- Browser speech recognition and speech synthesis when supported by the device/browser.
+- Local assistant mode runs without an API key or external AI service. It supports quick arithmetic, saved-contact lookup, and confirmed handoffs to mail, WhatsApp, and Google Calendar.
+- Optional streaming Gemini chat through the AI SDK when you already have a Google AI Studio key configured.
+- Browser speech recognition and speech synthesis when supported by the device/browser, with animated voice-reactive HUD graphics.
 - Contact manager and local conversation history.
 - Confirm-before-opening flow for email drafts, WhatsApp, and Calendar.
 - Responsive PWA manifest and mobile-friendly layout.
@@ -14,20 +15,19 @@ Orion is a responsive, voice-first assistant interface built with Next.js, TypeS
 ## Requirements
 
 - Node.js 20.9 or newer.
-- A Google AI Studio API key for Gemini chat. Browser-only features work without a key.
+- No API key is required for local assistant mode. Gemini is optional and requires a Google AI Studio API key if you choose that mode.
 
 ## Run locally
 
 1. Clone the repository and install its dependencies with `npm install`.
-2. Copy `.env.example` to `.env.local` and set `GOOGLE_GENERATIVE_AI_API_KEY` from Google AI Studio: https://aistudio.google.com/app/apikey
-3. Start the development server with `npm run dev`.
-4. Open http://localhost:3000.
+2. Start the development server with `npm run dev`.
+3. Open http://localhost:3000. Orion starts in local mode; choose Gemini in Settings only if you have configured its key server-side. The local assistant never sends prompts to the chat API.
 
-Without a Gemini API key, chat returns a configuration error. The assistant does not need microphone permission unless you choose voice input; browser support varies.
+Voice input needs microphone permission and a browser that supports the Web Speech API. Voice responses use the device/browser speech synthesizer. Recognition may use a browser-managed speech service, depending on device and browser settings; support and available voices vary.
 
 ## Contact and browser storage
 
-Contacts and recent conversation history are stored in localStorage in the browser profile. They are not synchronized across devices and will be lost if that browser's site data is cleared. Do not save sensitive information in contacts on a shared device. Remove contacts from the Contacts dialog.
+Contacts and recent conversation history are stored in localStorage in the browser profile. Local-mode prompts and contact lookups run in the browser and are not sent to an AI service. Data is not synchronized across devices and will be lost if browser site data is cleared. Do not save sensitive information in contacts on a shared device. Remove contacts from the Contacts dialog. Gemini mode sends chat messages and saved contact context to Google's API under its applicable terms.
 
 ## External actions and integrations
 
@@ -35,7 +35,7 @@ The current app deliberately uses native zero-cost handoff links for email, What
 
 ## GitHub and Vercel
 
-Push the project to a GitHub repository, then import that repository in Vercel. Set `GOOGLE_GENERATIVE_AI_API_KEY` in the Vercel project's Environment Variables for the environments you use and redeploy. The Next.js App Router is detected automatically. Keep all keys server-side; do not use a `NEXT_PUBLIC_` prefix.
+Push the project to a GitHub repository, then import that repository in Vercel. No environment variables are needed for local mode. To enable optional Gemini mode, set `GOOGLE_GENERATIVE_AI_API_KEY` in the Vercel project's Environment Variables and redeploy. Keep keys server-side; never use a `NEXT_PUBLIC_` prefix.
 
 ## Free-tier and privacy notes
 
